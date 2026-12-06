@@ -1,0 +1,100 @@
+# Construit le site à chaque enregistrement (push sur main), le valide, puis l'envoie par FTP.
+# Si une donnée est invalide, build.py échoue : rien n'est envoyé, le site en ligne ne bouge pas.
+#
+# Secrets (Settings → Secrets and variables → Actions → Secrets) : FTP_SERVER, FTP_USERNAME,
+#   FTP_PASSWORD, FTP_DIR (dossier distant terminé par « / », ex. /htdocs/ ou /www/).
+# Variables (même écran, onglet Variables), toutes facultatives :
+#   FTP_DRY_RUN  « false » pour envoyer vraiment. Absente ou autre valeur = essai à blanc.
+#   FTP_PROTOCOL ftp (défaut), ftps ou ftps-legacy.   FTP_PORT  21 par défaut.
+#   SITE_URL     https://www.domaine.fr (seulement quand le SSL est actif).
+#   INDEXER      « oui » pour autoriser Google (jamais pour un site de test).
+name: Construire et publier
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      envoi_reel:
+        description: "Envoyer vraiment (sinon essai à blanc, rien n'est modifié sur le serveur)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      INDEXER: ${{ vars.INDEXER }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Construire le site (vérifie les données)
+        run: python build.py
+
+      - name: Valider HTML, CSS et SVG (vnu)
+        run: |
+          npm install --no-save --no-audit --no-fund vnu-jar@26.11.28
+          find _site -name '*.html' -o -name '*.css' -o -name '*.svg' \
+            | xargs java -jar node_modules/vnu-jar/build/dist/vnu.jar --also-check-css --also-check-svg
+
+      - name: Choisir le mode d'envoi
+        id: mode
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+          EVENEMENT: ${{ github.event_name }}
+          ENVOI_REEL: ${{ inputs.envoi_reel }}
+          DRY_RUN_VAR: ${{ vars.FTP_DRY_RUN }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::warning::Secrets FTP absents : site construit et validé, mais pas envoyé."
+            echo "envoyer=non" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          case "$FTP_DIR" in
+            */) ;;
+            *) echo "::error::Le secret FTP_DIR doit se terminer par « / » (ex. /htdocs/)."; exit 1 ;;
+          esac
+          if [ "$EVENEMENT" = "workflow_dispatch" ]; then
+            [ "$ENVOI_REEL" = "true" ] && sec=false || sec=true
+          else
+            [ "$DRY_RUN_VAR" = "false" ] && sec=false || sec=true
+          fi
+          echo "envoyer=oui" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$sec" >> "$GITHUB_OUTPUT"
+          if [ "$sec" = "true" ]; then
+            echo "::notice::Essai à blanc : la liste des fichiers est affichée, rien n'est envoyé."
+          fi
+
+      - name: Envoyer par FTP (seulement les fichiers modifiés)
+        if: steps.mode.outputs.envoyer == 'oui'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftp' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./_site/
+          dry-run: ${{ steps.mode.outputs.dry_run }}
+          log-level: standard
+          timeout: 120000

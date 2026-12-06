@@ -1,0 +1,30 @@
+{% set racine = racine | default("") %}
+<!DOCTYPE html>
+<html lang="{{ langue }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}{{ d.nom }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ d.slogan.t }}{% endblock %}">
+{% if not indexer %}
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+{% block entete %}{% endblock %}
+<link rel="icon" href="{{ racine }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ racine }}style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">{{ ui.evitement }}</a>
+<p class="bandeau-test">{{ ui.fictif }}</p>
+<header class="entete">
+  <a class="marque" href="{{ racine }}{{ 'index.html' if langue == 'fr' else langue ~ '.html' }}">{{ d.nom }}</a>
+  {% block nav %}{% endblock %}
+</header>
+<main id="contenu">
+{% block contenu %}{% endblock %}
+</main>
+<footer class="pied">
+  <p>© {{ d.nom }} · <a href="{{ racine }}mentions-legales.html">{{ ui.mentions }}</a></p>
+</footer>
+</body>
+</html>

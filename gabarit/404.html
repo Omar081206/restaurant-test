@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titre %}{{ ui.introuvable_titre }} · {{ d.nom }}{% endblock %}
+{% block description %}{{ ui.introuvable_texte }}{% endblock %}
+{% block contenu %}
+<article class="texte">
+  <h1>{{ ui.introuvable_titre }}</h1>
+  <p>{{ ui.introuvable_texte }}</p>
+  <p><a class="bouton bouton-plein" href="/">{{ ui.retour }}</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,206 @@
+# Configuration de Pages CMS (https://pagescms.org) : formulaires vus par le restaurateur.
+# Chaque « Enregistrer » crée un commit, qui relance la construction et l'envoi du site.
+
+media:
+  - name: photos
+    label: Photos
+    input: media
+    output: /media
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+
+content:
+  - name: carte
+    label: Ma carte
+    type: file
+    path: data/carte.json
+    fields:
+      - name: sections
+        label: Rubriques de la carte
+        description: "Par exemple Entrées, Plats, Desserts. Glissez une rubrique pour changer l'ordre."
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.titre}"
+        fields:
+          - name: titre
+            label: Nom de la rubrique
+            type: string
+            required: true
+          - name: plats
+            label: Plats de cette rubrique
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{fields.nom} – {fields.prix} €"
+            fields:
+              - name: nom
+                label: Nom du plat
+                type: string
+                required: true
+              - name: description
+                label: Description (facultatif)
+                description: "Une phrase courte : ingrédients, accompagnement."
+                type: text
+              - name: prix
+                label: Prix en euros
+                description: "Juste le nombre, par exemple 12 ou 12.50 (sans le signe €)."
+                type: number
+                required: true
+                options:
+                  min: 0
+              - name: vege
+                label: Plat végétarien
+                type: boolean
+                default: false
+              - name: photo
+                label: Photo du plat (facultatif)
+                description: "Une photo prise au téléphone convient : elle sera réduite automatiquement."
+                type: image
+                options:
+                  extensions: [jpg, jpeg, png, webp, heic, heif]
+              - name: en
+                label: En anglais (facultatif)
+                description: "Laissez vide si vous n'avez pas la traduction : le français sera affiché à la place."
+                type: object
+                fields:
+                  - { name: nom, label: Nom en anglais, type: string }
+                  - { name: description, label: Description en anglais, type: text }
+              - name: hy
+                label: En arménien (facultatif)
+                description: "Laissez vide si vous n'avez pas la traduction : le français sera affiché à la place."
+                type: object
+                fields:
+                  - { name: nom, label: Nom en arménien, type: string }
+                  - { name: description, label: Description en arménien, type: text }
+          - name: en
+            label: Nom de la rubrique en anglais (facultatif)
+            type: object
+            fields:
+              - { name: titre, label: Titre en anglais, type: string }
+          - name: hy
+            label: Nom de la rubrique en arménien (facultatif)
+            type: object
+            fields:
+              - { name: titre, label: Titre en arménien, type: string }
+
+  - name: infos
+    label: Horaires, photos et contact
+    type: file
+    path: data/site.json
+    fields:
+      - name: nom
+        label: Nom du restaurant
+        type: string
+        required: true
+      - name: slogan
+        label: Phrase d'accroche
+        description: "Affichée en grand sous le nom, en haut du site."
+        type: string
+        required: true
+      - name: confiance
+        label: Petite phrase rassurante (facultatif)
+        description: "Ex. « Produits frais du marché ». Jamais de note ni de nombre d'avis."
+        type: string
+      - name: photos_heros
+        label: Photos de l'accueil
+        description: "La première est la grande photo du haut. 3 photos au maximum."
+        type: object
+        list:
+          min: 1
+          max: 3
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              extensions: [jpg, jpeg, png, webp, heic, heif]
+          - name: description
+            label: Ce que montre la photo
+            description: "Une phrase, lue à voix haute aux personnes malvoyantes. Ex. « La salle, tables en bois »."
+            type: string
+            required: true
+      - name: horaires
+        label: Horaires d'ouverture
+        type: object
+        list:
+          min: 1
+          max: 7
+          collapsible:
+            collapsed: true
+            summary: "{fields.jour}"
+        fields:
+          - name: jour
+            label: Jour
+            type: select
+            required: true
+            options:
+              values:
+                - { value: lundi, label: Lundi }
+                - { value: mardi, label: Mardi }
+                - { value: mercredi, label: Mercredi }
+                - { value: jeudi, label: Jeudi }
+                - { value: vendredi, label: Vendredi }
+                - { value: samedi, label: Samedi }
+                - { value: dimanche, label: Dimanche }
+          - name: ferme
+            label: Fermé ce jour-là
+            type: boolean
+            default: false
+          - name: midi
+            label: Service du midi
+            description: "Format 12h00 – 14h30. Laissez vide si pas de service le midi."
+            type: string
+            pattern:
+              regex: '^$|^\d{1,2}h(\d{2})?\s*[–-]\s*\d{1,2}h(\d{2})?$'
+              message: "Écrivez par exemple 12h00 – 14h30"
+          - name: soir
+            label: Service du soir
+            description: "Format 19h00 – 22h30. Laissez vide si pas de service le soir."
+            type: string
+            pattern:
+              regex: '^$|^\d{1,2}h(\d{2})?\s*[–-]\s*\d{1,2}h(\d{2})?$'
+              message: "Écrivez par exemple 19h00 – 22h30"
+      - name: telephone
+        label: Téléphone
+        type: string
+        required: true
+        pattern:
+          regex: '^\+?[\d .]{10,20}$'
+          message: "Écrivez par exemple 05 55 12 34 56"
+      - name: email
+        label: Adresse e-mail (facultatif)
+        type: string
+      - name: lien_reservation
+        label: Lien de réservation (facultatif)
+        description: "Adresse de votre page TheFork, Zenchef… Elle doit commencer par https://"
+        type: string
+        pattern:
+          regex: '^$|^https://'
+          message: "Le lien doit commencer par https://"
+      - name: adresse
+        label: Adresse du restaurant
+        type: string
+      - name: en
+        label: Textes en anglais (facultatif)
+        type: object
+        fields:
+          - { name: slogan, label: Phrase d'accroche en anglais, type: string }
+          - { name: confiance, label: Phrase rassurante en anglais, type: string }
+      - name: hy
+        label: Textes en arménien (facultatif)
+        type: object
+        fields:
+          - { name: slogan, label: Phrase d'accroche en arménien, type: string }
+          - { name: confiance, label: Phrase rassurante en arménien, type: string }
+      - name: langues
+        type: select
+        hidden: true
+        options:
+          multiple: true
+          values: [fr, en, hy]

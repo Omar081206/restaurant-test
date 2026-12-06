@@ -1,0 +1,30 @@
+{
+  "nom": "Restaurant Test",
+  "slogan": "Cuisine de saison, faite maison chaque jour.",
+  "confiance": "Produits frais du marché, carte qui change avec les saisons.",
+  "en": {
+    "slogan": "Seasonal cooking, home-made every day.",
+    "confiance": "Fresh produce from the market, a menu that follows the seasons."
+  },
+  "hy": { "slogan": "", "confiance": "" },
+  "telephone": "01 99 00 12 34",
+  "email": "contact@example.com",
+  "lien_reservation": "https://example.com/reservation",
+  "adresse": "1 rue de l'Exemple, 87000 Limoges (adresse fictive)",
+  "photos_heros": [
+    {
+      "image": "/media/salle.jpg",
+      "description": "La salle du restaurant : tables en bois, banquettes vertes et lumière douce."
+    }
+  ],
+  "horaires": [
+    { "jour": "lundi", "ferme": true, "midi": "", "soir": "" },
+    { "jour": "mardi", "ferme": false, "midi": "12h00 – 14h00", "soir": "19h00 – 22h00" },
+    { "jour": "mercredi", "ferme": false, "midi": "12h00 – 14h00", "soir": "19h00 – 22h00" },
+    { "jour": "jeudi", "ferme": false, "midi": "12h00 – 14h00", "soir": "19h00 – 22h00" },
+    { "jour": "vendredi", "ferme": false, "midi": "12h00 – 14h00", "soir": "19h00 – 22h30" },
+    { "jour": "samedi", "ferme": false, "midi": "", "soir": "19h00 – 22h30" },
+    { "jour": "dimanche", "ferme": true, "midi": "", "soir": "" }
+  ],
+  "langues": ["fr", "en"]
+}

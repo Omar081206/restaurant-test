@@ -1,0 +1,155 @@
+/* Restaurant Test – DA inventée pour le test de la chaîne CMS (pas un vrai commerce). */
+:root {
+  --fond: #f6f1e7;
+  --fond-2: #ece3d2;
+  --encre: #1f2a24;
+  --encre-douce: #4a5550;
+  --vert: #1f3a2e;
+  --terre: #a4461f;
+  --terre-deco: #c8683b;
+  --titre: Georgia, "Times New Roman", Times, serif;
+  --texte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --large: 72rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 1.0625rem/1.6 var(--texte);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--vert); text-underline-offset: .15em; }
+a:hover { color: var(--terre); }
+:focus-visible { outline: 3px solid var(--terre); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.15; color: var(--vert); }
+
+.evitement {
+  position: absolute; left: .5rem; top: -4rem;
+  background: var(--vert); color: var(--fond); padding: .6rem 1rem; z-index: 10;
+}
+.evitement:focus { top: .5rem; }
+
+.bandeau-test {
+  margin: 0; padding: .35rem 1rem;
+  background: var(--encre); color: var(--fond);
+  font-size: .8125rem; text-align: center;
+}
+
+/* En-tête */
+.entete {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
+  max-width: var(--large); margin: 0 auto; padding: .9rem 1.25rem;
+}
+.marque {
+  font-family: var(--titre); font-size: 1.35rem; font-weight: 700;
+  color: var(--vert); text-decoration: none; margin-right: auto;
+}
+.entete ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+.nav a, .langues a { text-decoration: none; padding: .3rem 0; display: inline-block; }
+.nav a:hover, .langues a:hover { text-decoration: underline; }
+.langues a { font-size: .875rem; font-weight: 600; letter-spacing: .05em; }
+.langues [aria-current="page"] { color: var(--terre); text-decoration: underline; }
+@media (max-width: 47.99em) {
+  .entete { padding: .6rem 1.25rem .4rem; }
+  .langues { order: 2; }
+  .nav { order: 3; width: 100%; }
+  .nav a { padding: .2rem 0; }
+}
+
+/* Héros */
+.heros {
+  max-width: var(--large); margin: 0 auto; padding: 1rem 1.25rem 2rem;
+  display: grid; gap: 1.5rem; align-items: center;
+}
+.heros h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 .5rem; }
+.promesse { font-size: clamp(1.15rem, 2.4vw, 1.45rem); margin: 0 0 1.25rem; max-width: 30ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.confiance {
+  margin: 0; color: var(--encre-douce); font-size: .95rem;
+  padding-left: .8rem; border-left: 3px solid var(--terre-deco);
+}
+.heros-photo {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+  border-radius: 1rem; max-height: 22vh;
+}
+@media (max-width: 59.99em) {
+  .heros { gap: 1rem; padding-top: .5rem; padding-bottom: 1.25rem; }
+  .actions { margin-bottom: .75rem; }
+}
+@media (min-width: 40em) and (max-width: 59.99em) { .heros-photo { max-height: 34vh; } }
+@media (min-width: 60em) {
+  .heros { grid-template-columns: 1fr 1fr; padding-top: 2rem; }
+  .heros-photo { max-height: 60vh; }
+}
+
+.bouton {
+  display: inline-block; padding: .75rem 1.25rem; border-radius: 999px;
+  font-weight: 600; text-decoration: none; border: 2px solid var(--vert);
+}
+.bouton-plein { background: var(--vert); color: var(--fond); }
+.bouton-plein:hover { background: var(--encre); color: var(--fond); }
+.bouton-contour { color: var(--vert); background: transparent; }
+.bouton-contour:hover { background: var(--fond-2); color: var(--vert); }
+
+/* Sections */
+.carte, .horaires, .venir, .galerie, .texte {
+  max-width: var(--large); margin: 0 auto; padding: 2rem 1.25rem;
+}
+.carte { background: var(--fond-2); border-radius: 1.25rem; }
+.carte > h2, .horaires h2, .venir h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 1rem; }
+.rubrique h3 {
+  font-size: 1.4rem; margin: 1.75rem 0 .75rem; padding-bottom: .3rem;
+  border-bottom: 2px solid var(--terre-deco);
+}
+.plats { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+@media (min-width: 48em) { .plats { grid-template-columns: 1fr 1fr; gap: 1.25rem 2.5rem; } }
+.plat { display: flex; gap: 1rem; align-items: flex-start; }
+.plat img { width: 6rem; aspect-ratio: 1; object-fit: cover; border-radius: .75rem; flex: none; }
+.plat-texte { flex: 1; min-width: 0; }
+.plat-texte p { margin: 0; }
+.plat-ligne { display: flex; gap: .75rem; align-items: baseline; font-weight: 600; }
+.plat-nom { flex: 1; }
+.plat-prix { color: var(--terre); white-space: nowrap; }
+.plat-desc { color: var(--encre-douce); font-size: .95rem; }
+.vege {
+  display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem !important;
+  font-size: .8125rem; font-weight: 600; color: var(--vert);
+}
+.vege svg { fill: currentColor; }
+.note { color: var(--encre-douce); font-size: .9rem; margin: 1.5rem 0 0; }
+
+.galerie { display: grid; gap: 1rem; }
+@media (min-width: 48em) { .galerie { grid-template-columns: repeat(3, 1fr); } }
+.galerie img { border-radius: .75rem; aspect-ratio: 4 / 3; object-fit: cover; }
+
+table { border-collapse: collapse; width: 100%; max-width: 36rem; }
+th, td { text-align: left; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--fond-2); }
+thead th { font-size: .875rem; color: var(--encre-douce); }
+tbody th { font-weight: 600; }
+.ferme td { color: var(--encre-douce); font-style: italic; }
+
+.venir dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; margin: 0 0 1.25rem; }
+.venir dt { font-weight: 600; }
+.venir dd { margin: 0; }
+
+.texte { max-width: 44rem; }
+
+.pied {
+  max-width: var(--large); margin: 2rem auto 0; padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid var(--fond-2); color: var(--encre-douce); font-size: .9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

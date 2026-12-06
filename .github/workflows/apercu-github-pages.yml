@@ -1,0 +1,44 @@
+# Aperçu gratuit SANS hébergeur ni FTP, pour le test : publie _site/ sur GitHub Pages.
+# Pour un dépôt PUBLIC seulement (GitHub Pages n'est pas gratuit pour un dépôt privé).
+# Ne sert qu'au restaurant fictif : jamais pour un vrai client.
+# Activation : Settings → Pages → Source : « GitHub Actions »,
+# puis Settings → Secrets and variables → Actions → Variables : APERCU_PAGES = oui
+name: Aperçu GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  apercu:
+    if: vars.APERCU_PAGES == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.envoi.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Construire le site (vérifie les données)
+        run: python build.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: envoi
+        uses: actions/deploy-pages@v5
