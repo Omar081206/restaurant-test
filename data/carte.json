@@ -2,17 +2,27 @@
   "sections": [
     {
       "titre": "Entrées",
-      "en": { "titre": "Starters" },
-      "hy": { "titre": "" },
+      "en": {
+        "titre": "Starters"
+      },
+      "hy": {
+        "titre": ""
+      },
       "plats": [
         {
           "nom": "Velouté de potimarron",
           "description": "Crème crue, graines de courge torréfiées, huile de noisette.",
-          "prix": 7.5,
+          "prix": 9,
           "vege": true,
           "photo": "/media/veloute.jpg",
-          "en": { "nom": "Red kuri squash soup", "description": "Raw cream, toasted pumpkin seeds, hazelnut oil." },
-          "hy": { "nom": "", "description": "" }
+          "en": {
+            "nom": "Red kuri squash soup",
+            "description": "Raw cream, toasted pumpkin seeds, hazelnut oil."
+          },
+          "hy": {
+            "nom": "",
+            "description": ""
+          }
         },
         {
           "nom": "Terrine de campagne maison",
@@ -20,15 +30,25 @@
           "prix": 8,
           "vege": false,
           "photo": "",
-          "en": { "nom": "Home-made country terrine", "description": "" },
-          "hy": { "nom": "", "description": "" }
+          "en": {
+            "nom": "Home-made country terrine",
+            "description": ""
+          },
+          "hy": {
+            "nom": "",
+            "description": ""
+          }
         }
       ]
     },
     {
       "titre": "Plats",
-      "en": { "titre": "Main courses" },
-      "hy": { "titre": "" },
+      "en": {
+        "titre": "Main courses"
+      },
+      "hy": {
+        "titre": ""
+      },
       "plats": [
         {
           "nom": "Risotto aux champignons",
@@ -36,8 +56,14 @@
           "prix": 16.5,
           "vege": true,
           "photo": "/media/risotto.jpg",
-          "en": { "nom": "Mushroom risotto", "description": "Porcini and button mushrooms, 24-month aged parmesan." },
-          "hy": { "nom": "", "description": "" }
+          "en": {
+            "nom": "Mushroom risotto",
+            "description": "Porcini and button mushrooms, 24-month aged parmesan."
+          },
+          "hy": {
+            "nom": "",
+            "description": ""
+          }
         },
         {
           "nom": "Suprême de volaille fermière",
@@ -45,15 +71,25 @@
           "prix": 18,
           "vege": false,
           "photo": "/media/volaille.jpg",
-          "en": { "nom": "Free-range chicken breast", "description": "" },
-          "hy": { "nom": "", "description": "" }
+          "en": {
+            "nom": "Free-range chicken breast",
+            "description": ""
+          },
+          "hy": {
+            "nom": "",
+            "description": ""
+          }
         }
       ]
     },
     {
       "titre": "Desserts",
-      "en": { "titre": "Desserts" },
-      "hy": { "titre": "" },
+      "en": {
+        "titre": "Desserts"
+      },
+      "hy": {
+        "titre": ""
+      },
       "plats": [
         {
           "nom": "Tarte fine aux pommes",
@@ -61,8 +97,14 @@
           "prix": 7,
           "vege": true,
           "photo": "/media/tarte.jpg",
-          "en": { "nom": "", "description": "" },
-          "hy": { "nom": "", "description": "" }
+          "en": {
+            "nom": "",
+            "description": ""
+          },
+          "hy": {
+            "nom": "",
+            "description": ""
+          }
         }
       ]
     }
