@@ -1,8 +1,7 @@
-# Aperçu gratuit SANS hébergeur ni FTP, pour le test : publie _site/ sur GitHub Pages.
-# Pour un dépôt PUBLIC seulement (GitHub Pages n'est pas gratuit pour un dépôt privé).
+# Aperçu gratuit SANS hébergeur ni FTP, pour le test : publie _site/ sur la branche gh-pages,
+# servie par GitHub Pages. Pour un dépôt PUBLIC seulement (Pages n'est pas gratuit en privé).
 # Ne sert qu'au restaurant fictif : jamais pour un vrai client.
-# Activation : Settings → Pages → Source : « GitHub Actions »,
-# puis Settings → Secrets and variables → Actions → Variables : APERCU_PAGES = oui
+# Activation : variable APERCU_PAGES = oui, puis Settings → Pages → Source : branche gh-pages, dossier /.
 name: Aperçu GitHub Pages
 
 on:
@@ -11,9 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -24,9 +21,6 @@ jobs:
     if: vars.APERCU_PAGES == 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.envoi.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -36,9 +30,16 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Construire le site (vérifie les données)
         run: python build.py
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-      - id: envoi
-        uses: actions/deploy-pages@v5
+      - name: Publier sur la branche gh-pages
+        env:
+          JETON: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+        run: |
+          cd _site
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Aperçu ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${JETON}@github.com/${DEPOT}.git" gh-pages
+          echo "::notice::Aperçu publié sur la branche gh-pages."
