@@ -2,26 +2,16 @@
   "sections": [
     {
       "titre": "Entrées",
-      "en": {
-        "titre": "Starters"
-      },
-      "hy": {
-        "titre": ""
-      },
       "plats": [
         {
           "nom": "Velouté de potimarron",
           "description": "Crème crue, graines de courge torréfiées, huile de noisette.",
-          "prix": 7.5,
+          "prix": 70.5,
           "vege": true,
-          "photo": "/media/veloute.jpg",
+          "photo": "/media/se7en.jpg",
           "en": {
             "nom": "Red kuri squash soup",
             "description": "Raw cream, toasted pumpkin seeds, hazelnut oil."
-          },
-          "hy": {
-            "nom": "",
-            "description": ""
           }
         },
         {
@@ -29,26 +19,17 @@
           "description": "Pickles du moment, pain grillé.",
           "prix": 8,
           "vege": false,
-          "photo": "",
           "en": {
-            "nom": "Home-made country terrine",
-            "description": ""
-          },
-          "hy": {
-            "nom": "",
-            "description": ""
+            "nom": "Home-made country terrine"
           }
         }
-      ]
+      ],
+      "en": {
+        "titre": "Starters"
+      }
     },
     {
       "titre": "Plats",
-      "en": {
-        "titre": "Main courses"
-      },
-      "hy": {
-        "titre": ""
-      },
       "plats": [
         {
           "nom": "Risotto aux champignons",
@@ -59,10 +40,6 @@
           "en": {
             "nom": "Mushroom risotto",
             "description": "Porcini and button mushrooms, 24-month aged parmesan."
-          },
-          "hy": {
-            "nom": "",
-            "description": ""
           }
         },
         {
@@ -72,41 +49,28 @@
           "vege": false,
           "photo": "/media/volaille.jpg",
           "en": {
-            "nom": "Free-range chicken breast",
-            "description": ""
-          },
-          "hy": {
-            "nom": "",
-            "description": ""
+            "nom": "Free-range chicken breast"
           }
         }
-      ]
+      ],
+      "en": {
+        "titre": "Main courses"
+      }
     },
     {
       "titre": "Desserts",
-      "en": {
-        "titre": "Desserts"
-      },
-      "hy": {
-        "titre": ""
-      },
       "plats": [
         {
           "nom": "Tarte fine aux pommes",
           "description": "Pâte feuilletée maison, glace vanille.",
           "prix": 7,
           "vege": true,
-          "photo": "/media/tarte.jpg",
-          "en": {
-            "nom": "",
-            "description": ""
-          },
-          "hy": {
-            "nom": "",
-            "description": ""
-          }
+          "photo": "/media/tarte.jpg"
         }
-      ]
+      ],
+      "en": {
+        "titre": "Desserts"
+      }
     }
   ]
 }
